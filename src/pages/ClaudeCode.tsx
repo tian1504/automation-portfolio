@@ -6,7 +6,7 @@ import { CaseStudyBar } from "@/components/desk/PresenterNav";
 import { CaseLink } from "@/components/desk/CaseLink";
 import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL, reveal } from "@/lib/desk";
-import tinDraft from "@/assets/desk/thisisnoted/tin-ai-draft.webp";
+import tinDraft from "@/assets/desk/thisisnoted/tin-draft-dark.webp";
 import appLaunchPoster from "@/assets/desk/app-launch-poster.webp";
 
 /**
@@ -180,9 +180,9 @@ const ClaudeCode = () => (
                 <Shot
                   src={tinDraft}
                   w={1583}
-                  h={905}
-                  alt="A ThisIsNoted note with its draft: main points, a decision and an open question, each quoting the typed line it came from, then action items with who and when."
-                  caption="Each point quotes the line it came from. Shown in practice mode (simple word rules, not real AI) with sample notes."
+                  h={980}
+                  alt="A note's AI draft: a short summary, then points under topic headings, two marked Decision and two marked Open question, then two action items with their owners, one ticked."
+                  caption="The AI draft: points by topic, with decisions and open questions marked, then the to-dos and who owns them. Written by Claude from sample notes."
                 />
               }
               link={
@@ -192,7 +192,7 @@ const ClaudeCode = () => (
               }
             >
               <p>
-                AI notes you can check. Every AI point shows where it came from, and plain code (not the AI) flags names,
+                AI notes you can check. Every AI point can show the line it came from, and plain code (not the AI) flags names,
                 numbers and dates that are not in your notes, the meeting invite or what was said on the call. Your typed
                 text is never changed.
               </p>

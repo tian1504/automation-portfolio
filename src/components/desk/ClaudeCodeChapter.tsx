@@ -1,14 +1,17 @@
 import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { jumpTo, reveal, revealAt } from "@/lib/desk";
 import appLaunchPoster from "@/assets/desk/app-launch-poster.webp";
 import { BuildTitle, Rows } from "./Plate";
 import { Count } from "./Count";
+import { FilmPlate } from "./FilmPlate";
 import { LoopVideo } from "./LoopVideo";
 import { ShotTabs, type ShotTab } from "./ShotTabs";
-import tinToday from "@/assets/desk/thisisnoted/tin-today.webp";
-import tinDraft from "@/assets/desk/thisisnoted/tin-ai-draft.webp";
-import tinCarry from "@/assets/desk/thisisnoted/tin-carry-over.webp";
-import tinRules from "@/assets/desk/thisisnoted/tin-ai-rules.webp";
+import tinFilmPoster from "@/assets/desk/thisisnoted/tin-film-poster.jpg";
+import tinToday from "@/assets/desk/thisisnoted/tin-today-dark.webp";
+import tinDraft from "@/assets/desk/thisisnoted/tin-draft-dark.webp";
+import tinCarry from "@/assets/desk/thisisnoted/tin-carry-dark.webp";
+import tinRules from "@/assets/desk/thisisnoted/tin-rules-dark.webp";
 import { buildElementId } from "./ledgerStore";
 import { CaseLink } from "./CaseLink";
 
@@ -96,15 +99,15 @@ const EXTENSION_ROWS = [
   { label: "Status", value: <span className="text-foreground">Built and published on the Chrome Web Store.</span> },
 ];
 
-/** ThisIsNoted: real screens from the app's own click-through test, which runs on made-up sample meetings. */
+/** ThisIsNoted: real screens of the app in its dark theme, captured from a test copy that runs on made-up sample meetings. */
 const TIN_TABS: ShotTab[] = [
   {
     id: "today",
     label: "Today",
     src: tinToday,
     w: 1583,
-    h: 905,
-    alt: "ThisIsNoted's Today screen: meetings from the calendar with a Take notes button, and a card asking you to promise, once, that you will tell everyone in each meeting that it is transcribed.",
+    h: 980,
+    alt: "ThisIsNoted's Today screen: a card asking you to promise, once, that you will tell everyone in each meeting that it is transcribed, then meetings from a calendar file, grouped by day, with one marked Live now and a Take notes button.",
     caption: "Today: meetings from your calendar, and a one-time promise to tell everyone in each meeting that it is transcribed. Sample data.",
   },
   {
@@ -112,17 +115,17 @@ const TIN_TABS: ShotTab[] = [
     label: "The draft",
     src: tinDraft,
     w: 1583,
-    h: 905,
-    alt: "A note with its draft: main points, a decision and an open question, each quoting the typed line it came from, then action items with who and when.",
-    caption: "Each point quotes the line it came from. Shown in practice mode (simple word rules, not real AI) with sample notes.",
+    h: 980,
+    alt: "A note's AI draft: a short summary, then points under topic headings, two marked Decision and two marked Open question, then two action items with their owners, one ticked.",
+    caption: "The AI draft: points by topic, with decisions and open questions marked, then the to-dos and who owns them. Written by Claude from sample notes.",
   },
   {
     id: "carry",
     label: "Carry-over",
     src: tinCarry,
     w: 1583,
-    h: 905,
-    alt: "The next meeting in a series opens with a line saying what carries over from the last one: 2 open action items, 1 decision and 1 open question.",
+    h: 980,
+    alt: "The next meeting in a series opens with a line saying what carries over from the last one: 2 open action items, 2 decisions and 2 open questions, with a Show button. Below it are the attendees and an empty notebook with the template's headings.",
     caption: "The next meeting in a series opens with what carries over from the last one. Sample data.",
   },
   {
@@ -130,8 +133,8 @@ const TIN_TABS: ShotTab[] = [
     label: "The AI’s rules",
     src: tinRules,
     w: 1583,
-    h: 905,
-    alt: "The app's help page listing the ten rules the AI follows, such as never changing your typed text and showing where every point came from.",
+    h: 980,
+    alt: "The app's help open at its AI page, listing the ten rules the AI follows, such as never changing your typed text and keeping the line each point came from, with a note that plain code checks the AI's answer.",
     caption: "The rules the AI follows, written into the app’s help for anyone to read.",
   },
 ];
@@ -140,7 +143,7 @@ const TIN_ROWS = [
   {
     label: "The idea",
     value:
-      "AI notes you can check. Every AI point shows where it came from, and plain code (not the AI) flags names, numbers and dates that are not in your notes, the meeting invite or what was said on the call. Your typed text is never changed.",
+      "AI notes you can check. Every AI point can show the line it came from, and plain code (not the AI) flags names, numbers and dates that are not in your notes, the meeting invite or what was said on the call. Your typed text is never changed.",
   },
   {
     label: "Meetings",
@@ -150,11 +153,11 @@ const TIN_ROWS = [
   {
     label: "Live notes",
     value:
-      "Optional transcription with your own ElevenLabs or Soniox key, after a one-time promise to tell everyone in each meeting. ThisIsNoted keeps no audio.",
+      "Optional transcription with your own OpenRouter, ElevenLabs or Soniox key, after a one-time promise to tell everyone in each meeting. ThisIsNoted keeps no audio.",
   },
   {
     label: "Your AI",
-    value: "Your own Claude or OpenRouter key, a practice mode labelled “not real AI”, or off. Keys are encrypted with Windows’ own protection.",
+    value: "Your own Claude or OpenRouter key, or off. Keys are encrypted with Windows’ own protection.",
   },
   {
     label: "Checks",
@@ -164,6 +167,16 @@ const TIN_ROWS = [
   { label: "Built with", value: "Claude Code, Electron, React and TypeScript." },
   { label: "Status", value: <span className="text-foreground">My own product, not released yet. The Windows version comes first.</span> },
 ];
+
+/** The app's own icon (this-is-noted/brand/app-icon-small.svg), for its window's title bar. */
+const TinIcon = () => (
+  <svg viewBox="0 0 32 32">
+    <path fill="#161c28" d="M7 0H25A7 7 0 0 1 32 7V25A7 7 0 0 1 25 32H7A7 7 0 0 1 0 25V7A7 7 0 0 1 7 0Z" />
+    <path fill="#a6c2f9" d="M12 11H20V22L16 26H14A2 2 0 0 1 12 24Z" />
+    <path fill="#2457c4" d="M20 22H24L20 26H16Z" />
+    <path fill="#3574ee" d="M7.5 6H24.5A1.5 1.5 0 0 1 26 7.5V10.5A1.5 1.5 0 0 1 24.5 12H7.5A1.5 1.5 0 0 1 6 10.5V7.5A1.5 1.5 0 0 1 7.5 6Z" />
+  </svg>
+);
 
 const isPlainClick = (e: React.MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
@@ -220,27 +233,74 @@ export const ClaudeCodeChapter = () => (
       <CaseLink to="/claude-code">How I build with Claude Code</CaseLink>
     </div>
 
-    {/* His own product, shown by its real screens */}
+    {/* His own product: its launch film, what it does, then its real screens */}
     <article
       id={buildElementId("thisisnoted")}
       data-build="thisisnoted"
       aria-labelledby="thisisnoted-title"
       className="mt-24 scroll-mt-10 md:mt-36"
     >
-      <div className="max-w-[46rem]">
-        <BuildTitle id="thisisnoted-title">
-          {/* The product's own wordmark colors: "Noted" in its blue (the dark-ground shade). */}
-          ThisIs<span className="text-[#6B9BFF]">Noted</span>, my own meeting-notes app
-        </BuildTitle>
-        <motion.p {...revealAt(1)} className="mt-4 text-[17px] leading-snug text-muted-foreground md:text-lg">
-          Meeting notes from your calendar, tidied by AI. You type in your own shorthand during the meeting; it drafts the
-          summary, decisions and to-dos, and every point shows where it came from. Not released yet: the Windows version is
-          nearly ready.
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-8">
+        {/* lg:pb-3.5 sets the status line on the credit's line: the credit sits centred in the link's 44px row. */}
+        <div className="lg:col-span-5 lg:pb-3.5">
+          <BuildTitle id="thisisnoted-title">
+            {/* The product's own wordmark colors: "Noted" in its blue (the dark-ground shade). */}
+            ThisIs<span className="text-[#6B9BFF]">Noted</span>, my own meeting-notes app
+          </BuildTitle>
+          {/* 48ch keeps lines readable in the one-column layout (up to 1023px); in two columns the column is narrower. */}
+          <motion.p {...revealAt(1)} className="mt-4 max-w-[48ch] text-[17px] leading-snug text-muted-foreground md:text-lg">
+            Meeting notes from your calendar, tidied by AI. You type in your own shorthand during the meeting; it drafts
+            the summary, decisions and to-dos, and every point can show the line it came from.
+          </motion.p>
+          <motion.p {...revealAt(2)} className="label-mono mt-5 text-muted-foreground">
+            Coming soon · Windows first
+          </motion.p>
+        </div>
+        {/* On short screens (a phone held sideways) the film and its credit row narrow so the whole 16:9 film,
+            its play mark and its captions fit above the fixed bottom menu (6rem covers the menu and a margin). */}
+        <div className="min-w-0 lg:col-span-7 [@media(max-height:560px)]:max-w-[calc((100svh_-_6rem)*16/9)]">
+          <motion.div {...revealAt(2)}>
+            <FilmPlate
+              src="/media/thisisnoted-film-720.mp4"
+              captions="/media/thisisnoted-film.en.vtt"
+              poster={tinFilmPoster}
+              w={1280}
+              h={720}
+              alt="Cover of the ThisIsNoted launch film: “Call ends. Notes ready.” beside the app’s dark note screen with sample notes."
+              label="The film about ThisIsNoted"
+              playLabel="Play the film about ThisIsNoted, 43 seconds, with sound"
+              badge="0:43 · sound"
+            />
+          </motion.div>
+          <motion.div {...revealAt(3)} className="mt-2 flex flex-wrap items-center justify-between gap-x-6">
+            <p className="font-mono text-[11px] tracking-wide text-muted-foreground/85">Remotion · Claude Code</p>
+            <a
+              href="https://youtu.be/E-slgyLLFpI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
+            >
+              Watch it on YouTube
+              <span className="sr-only"> (opens in a new tab)</span>
+              <ArrowUpRight
+                aria-hidden
+                className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
+              />
+            </a>
+          </motion.div>
+        </div>
+        {/* How the film was made, from its YouTube description. The AI picture is named because on this page the
+            first picture is the cover (a real app screen), not the film's opening. Its own grid row, so the status
+            line above still lines up with the credit. -mt-6 pulls it up against the 32px row gap. */}
+        <motion.p
+          {...revealAt(3)}
+          className="-mt-6 max-w-[68ch] text-[13px] leading-relaxed text-muted-foreground lg:col-span-7 lg:col-start-6"
+        >
+          About the film: the voice is an AI clone of my own voice. The picture of the man at his desk is{" "}
+          <span className="whitespace-nowrap">AI-made</span>, and the people in the call are actors from stock clips on
+          Mixkit. Microsoft Teams is a trademark of Microsoft. ThisIsNoted is not affiliated with or endorsed by Microsoft.
         </motion.p>
       </div>
-      <motion.div {...revealAt(2)} className="mt-10 md:mt-14">
-        <ShotTabs tabs={TIN_TABS} label="ThisIsNoted screens" />
-      </motion.div>
       <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 md:mt-16 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-5">
           <motion.p
@@ -254,6 +314,9 @@ export const ClaudeCodeChapter = () => (
           <Rows rows={TIN_ROWS} first={1} />
         </div>
       </div>
+      <motion.div {...reveal} className="mt-12 md:mt-16">
+        <ShotTabs tabs={TIN_TABS} label="ThisIsNoted screens" title="ThisIsNoted" icon={<TinIcon />} />
+      </motion.div>
     </article>
 
     {/* Built only here: a launch video made from code */}

@@ -1,0 +1,22 @@
+/* The film's captions.
+   Chrome sizes captions at 5% of the player's height (on the caption container) and then applies the viewer's own
+   caption size setting on top, as a percentage on the caption itself. In a short player (a phone held upright or
+   sideways) that comes out at 10 to 13px. This raises only the base to at least 14px, so a viewer's own setting
+   still scales on top of it (setting a font size on ::cue would override that setting).
+   The film box is a size container, so 2.8125cqw is 2.8125% of the player's width, which is 5% of its 16:9 height:
+   Chrome's own size wherever that is already 14px or more. Fullscreen is left to Chrome. The container has an
+   inline size, hence !important. */
+.film-box {
+  container-type: inline-size;
+}
+
+video.film-video:not(:fullscreen)::-webkit-media-text-track-container {
+  font-size: max(14px, 2.8125cqw) !important;
+}
+
+/* Chrome does not wrap a caption placed at the top of the frame (line:6% in the captions file). If a viewer has
+   chosen large captions, it would be cut off instead; pre-line lets it wrap. At the normal size every caption fits
+   on one line, so nothing changes there. */
+video.film-video::cue {
+  white-space: pre-line;
+}

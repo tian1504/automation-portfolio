@@ -1,0 +1,13 @@
+/* ThisIsNoted's dark window (its own dark theme), scoped so nothing leaks into the page.
+   On desktop the title bar keeps Windows 11's real size in page pixels. Below that it steps down, because the
+   screenshot under it is drawn at under half size there and a full-size bar would look stuck on. */
+.tin-win{--tin-bar:#1a2225;--tin-surface:#1a1a1a;--tin-text:#ededed;background:var(--tin-surface);color:var(--tin-text)}
+.tin-bar{display:flex;align-items:center;height:32px;background:var(--tin-bar);font:400 12px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+.tin-bar-icon{flex:none;width:16px;height:16px;margin:0 8px 0 12px}
+.tin-bar-icon svg{display:block;width:100%;height:100%}
+.tin-bar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7}
+.tin-bar-ctrls{display:flex;flex:none;height:100%;margin-left:auto}
+.tin-bar-ctrl{display:grid;place-items:center;width:46px;height:100%}
+.tin-bar-ctrl svg{display:block;width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1}
+@media (max-width:1023.98px){.tin-bar{height:26px;font-size:11px}.tin-bar-icon{width:14px;height:14px;margin:0 7px 0 10px}.tin-bar-ctrl{width:38px}.tin-bar-ctrl svg{width:9px;height:9px}}
+@media (max-width:639.98px){.tin-bar{height:20px;font-size:10px}.tin-bar-icon{width:12px;height:12px;margin:0 6px 0 8px}.tin-bar-ctrl{width:28px}.tin-bar-ctrl svg{width:8px;height:8px}}
