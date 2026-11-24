@@ -1,6 +1,6 @@
 # Eleazar Sebastian Martinez
 
-> AI automation engineer in Calamba, Laguna, Philippines. I build AI agents and real software with Claude Code that take the daily checks off your team. Rated 5.0 on Upwork. Fixed price per milestone.
+> AI automation engineer and consultant in Calamba, Laguna, Philippines. I build AI agents, workflows in n8n, Make and Zapier, and real software with Claude Code. They take the daily checks off your team. One person, not an agency. Rated 5.0 on Upwork. Fixed price per milestone.
 
 ## My work, by kind
 
@@ -19,8 +19,9 @@
 
 ## Pages
 
+- [AI automation services](https://eleazarai.dev/ai-automation-services): what I automate (AI agents, n8n, Make and Zapier workflows, Claude Code builds, outreach and Amazon seller systems), what it costs and how a project goes, with links to every case study.
 - [Claude Code builds](https://eleazarai.dev/claude-code): what I build with Claude Code and the checks each build has to pass.
-- [AI agents](https://eleazarai.dev/ai-agents): the agents I have built, what they cost and how a build goes.
+- [AI agent development services](https://eleazarai.dev/ai-agents): the agents I have built, what they cost and how a build goes.
 
 ## Case studies
 

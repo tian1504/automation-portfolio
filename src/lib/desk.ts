@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
-/** The one action on the site. One label ("Book a call"), one destination. */
-export const BOOKING_URL = "https://calendly.com/tian1504/30min";
+/**
+ * The one action on the site. One label ("Book a call"), one destination.
+ * The utm tags travel with the booking, so Calendly shows which calls came from this site.
+ */
+export const BOOKING_URL = "https://calendly.com/tian1504/30min?utm_source=eleazarai.dev&utm_medium=website";
 export const UPWORK_URL = "https://www.upwork.com/freelancers/eleazarautomation";
 export const EMAIL = "tian1504@gmail.com";
 /** mailto, so phones and in-app browsers hand it to a mail app (no sign-in wall). */

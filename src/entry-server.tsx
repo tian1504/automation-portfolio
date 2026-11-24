@@ -11,6 +11,7 @@ import { MotionConfig } from "motion/react";
 import Index from "./pages/Index";
 import ClaudeCode from "./pages/ClaudeCode";
 import AiAgents from "./pages/AiAgents";
+import AiAutomationServices from "./pages/AiAutomationServices";
 import CaseStudyFactCheckedReviews from "./pages/CaseStudyFactCheckedReviews";
 import CaseStudyInstagramAgent from "./pages/CaseStudyInstagramAgent";
 import CaseStudyColdEmail from "./pages/CaseStudyColdEmail";
@@ -27,6 +28,7 @@ export function render(url: string) {
             <Route path="/" element={<Index />} />
             <Route path="/claude-code" element={<ClaudeCode />} />
             <Route path="/ai-agents" element={<AiAgents />} />
+            <Route path="/ai-automation-services" element={<AiAutomationServices />} />
             <Route path="/case-study/fact-checked-ai-reviews" element={<CaseStudyFactCheckedReviews />} />
             <Route path="/case-study/instagram-dm-agent" element={<CaseStudyInstagramAgent />} />
             <Route path="/case-study/cold-email-safety-checks" element={<CaseStudyColdEmail />} />

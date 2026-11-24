@@ -207,7 +207,7 @@ const AiAgents = () => (
       <section className="section-padding pt-16 md:pt-20">
         <div className="container-custom max-w-5xl mx-auto">
           <p className="font-mono text-xs md:text-sm text-muted-foreground">
-            AI agents and workflows · n8n · OpenAI · Gemini · React · Supabase · ManyChat · GoHighLevel
+            AI agent development services · n8n · OpenAI · Gemini · React · Supabase · ManyChat · GoHighLevel
           </p>
           <h1 className="mt-4 font-display font-bold tracking-tighter-2 leading-[1.02] text-4xl md:text-5xl lg:text-6xl text-foreground">
             AI agents that find the answer and hand the work on<span className="text-primary">.</span>

@@ -14,7 +14,11 @@ import { CHAPTERS } from "./chapters";
  */
 
 const H1 = "AI automation engineer.";
-const SUBLINE = "I’m Eleazar. I build AI agents and real software with Claude Code that take the daily checks off your team.";
+const SUBLINE =
+  "I’m Eleazar, an AI automation consultant in the Philippines. I build AI agents, n8n workflows and real software with Claude Code that take the daily checks off your team.";
+// One line from the newest Upwork review (ClientWords.data.ts LEAD_REVIEW), word for word, so a visitor meets a
+// client's words on the first screen instead of after every chapter.
+const TOP_QUOTE = "He goes above and beyond the task given and brings solutions proactively.";
 
 const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>;
 
@@ -85,22 +89,23 @@ export const TitlePage = () => {
           <div className="mt-5 lg:hidden">
             <TrustLine />
           </div>
+          <TopQuote />
         </div>
 
         {/* Him, in his own column (never under the words) */}
-        <div aria-hidden className="relative h-[52svh] lg:col-span-6 lg:h-auto">
+        <div className="relative h-[52svh] lg:col-span-6 lg:h-auto">
           <img
             src={cutout}
             srcSet={`${cutoutSm} 600w, ${cutout} 1165w`}
             sizes="(max-width: 1023px) 90vw, 50vw"
-            alt=""
+            alt="Eleazar Sebastian Martinez, AI automation engineer"
             width={1165}
             height={1080}
             decoding="async"
             fetchPriority="high"
             className="absolute bottom-[-24px] left-1/2 h-full w-auto max-w-none -translate-x-1/2 lg:bottom-0 lg:left-[52%] lg:h-[86svh]"
           />
-          <div className="absolute inset-x-[-50vw] bottom-0 h-[22svh] bg-gradient-to-b from-transparent to-background lg:h-[26svh]" />
+          <div aria-hidden className="absolute inset-x-[-50vw] bottom-0 h-[22svh] bg-gradient-to-b from-transparent to-background lg:h-[26svh]" />
         </div>
 
         {/* Phones: the contents follow him, still on the title page's ground. */}
@@ -111,6 +116,27 @@ export const TitlePage = () => {
     </section>
   );
 };
+
+/** A client's words on the first screen, with the way to the rest of the reviews. */
+const TopQuote = () => (
+  <figure className="m-0 mt-7 max-w-[34ch] border-l-2 border-primary/60 pl-4 lg:mt-9 lg:max-w-[40ch]">
+    <blockquote className="text-[15px] leading-relaxed text-foreground/90 lg:text-base">“{TOP_QUOTE}”</blockquote>
+    <figcaption className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+      Upwork client, n8n Fix ·{" "}
+      <a
+        href="#testimonials"
+        onClick={(e) => {
+          if (!isPlainClick(e)) return;
+          e.preventDefault();
+          jumpTo("testimonials", "clients-title");
+        }}
+        className="-my-3 inline-flex min-h-11 items-center underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
+      >
+        More reviews
+      </a>
+    </figcaption>
+  </figure>
+);
 
 const TrustLine = () => (
   <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] leading-relaxed text-muted-foreground">

@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 // Other pages load on demand, so the homepage ships only what it shows.
 const ClaudeCode = lazy(() => import("./pages/ClaudeCode"));
 const AiAgents = lazy(() => import("./pages/AiAgents"));
+const AiAutomationServices = lazy(() => import("./pages/AiAutomationServices"));
 const CaseStudyFactCheckedReviews = lazy(() => import("./pages/CaseStudyFactCheckedReviews"));
 const CaseStudyInstagramAgent = lazy(() => import("./pages/CaseStudyInstagramAgent"));
 const CaseStudyColdEmail = lazy(() => import("./pages/CaseStudyColdEmail"));
@@ -77,6 +78,7 @@ const Pages = () => {
           <Route path="/" element={<Index />} />
           <Route path="/claude-code" element={<ClaudeCode />} />
           <Route path="/ai-agents" element={<AiAgents />} />
+          <Route path="/ai-automation-services" element={<AiAutomationServices />} />
           <Route path="/case-study/fact-checked-ai-reviews" element={<CaseStudyFactCheckedReviews />} />
           <Route path="/case-study/instagram-dm-agent" element={<CaseStudyInstagramAgent />} />
           <Route path="/case-study/cold-email-safety-checks" element={<CaseStudyColdEmail />} />

@@ -1,4 +1,5 @@
 import { useRef, useState, type MouseEvent } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -26,6 +27,9 @@ const AFTER = [
   { id: "faq", label: "Questions" },
   { id: "contact", label: "Contact" },
 ];
+
+/** The one line that leaves the page: the services page, for visitors who came to hire. */
+const SERVICES = { to: "/ai-automation-services", label: "Services" };
 
 /** Where focus lands after a jump to a chapter: its title. */
 const focusFor = (id: string) => (CHAPTERS.some((c) => c.id === id) ? `${id}-title` : undefined);
@@ -192,6 +196,14 @@ export const Ledger = () => {
         </div>
 
         <ul className="mt-6 space-y-0.5 border-t border-border/70 pt-4">
+          <li>
+            <Link
+              to={SERVICES.to}
+              className="flex min-h-8 items-center text-[14px] text-muted-foreground transition-colors duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground"
+            >
+              {SERVICES.label}
+            </Link>
+          </li>
           {AFTER.map((l) => (
             <li key={l.id}>
               <a
@@ -280,6 +292,11 @@ export const Ledger = () => {
           <Index go={goFromSheet} open />
         </div>
         <ul className="mt-2 grid grid-cols-2 border-t border-border pt-1">
+          <li>
+            <Link to={SERVICES.to} className="flex min-h-11 items-center text-[15px] text-foreground/90">
+              {SERVICES.label}
+            </Link>
+          </li>
           {AFTER.map((l) => (
             <li key={l.id}>
               <a href={`#${l.id}`} onClick={goFromSheet(l.id)} className="flex min-h-11 items-center text-[15px] text-foreground/90">

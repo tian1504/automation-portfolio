@@ -166,10 +166,10 @@ const servicePage = (p) => {
 const PAGES = [
   {
     url: "/",
-    title: "Eleazar Sebastian Martinez | AI Automation and Claude Code",
+    title: "AI Automation Consultant, Philippines | Eleazar Martinez",
     description:
-      "I build AI agents and real software with Claude Code that take the daily checks off your team. Fixed price per milestone.",
-    modified: "2026-11-03",
+      "AI automation consultant in the Philippines. I build AI agents, n8n workflows and real software with Claude Code. Fixed price per milestone.",
+    modified: "2026-11-24",
     jsonld: {
       "@context": "https://schema.org",
       "@graph": [
@@ -201,11 +201,11 @@ const PAGES = [
   {
     url: "/ai-agents",
     kind: "service",
-    title: "AI Agent Developer for Hire | Eleazar Sebastian Martinez",
+    title: "AI Agent Development Services | Eleazar Sebastian Martinez",
     description:
       "AI agents that read a question, find the answer and hand the work on: an IT troubleshooting engine with specialist agents, and an Instagram booking agent.",
     published: "2026-11-03",
-    modified: "2026-11-03",
+    modified: "2026-11-24",
     service: {
       name: "AI Agent and Workflow Build",
       description:
@@ -214,6 +214,20 @@ const PAGES = [
         "@type": "Offer",
         priceSpecification: { "@type": "PriceSpecification", minPrice: 600, maxPrice: 1800, priceCurrency: "USD" },
       },
+    },
+  },
+  {
+    url: "/ai-automation-services",
+    kind: "service",
+    title: "AI Automation Services | Eleazar Sebastian Martinez",
+    description:
+      "AI automation services from one consultant in the Philippines: AI agents, n8n, Make and Zapier workflows, and Claude Code builds. Fixed price per milestone.",
+    published: "2026-11-24",
+    modified: "2026-11-24",
+    service: {
+      name: "AI automation services",
+      description:
+        "AI agents, n8n, Make and Zapier workflows, and software built with Claude Code, at a fixed price per milestone, running on the client's own accounts.",
     },
   },
   {

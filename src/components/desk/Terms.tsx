@@ -7,6 +7,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { BOOKING_URL, PHONE_QUERY, reveal, revealAt, useMediaQuery, useStill } from "@/lib/desk";
+import { CaseLink } from "./CaseLink";
 
 /**
  * Act 7, "The terms". The one bone-paper section: a hard ground cut, a price
@@ -438,6 +439,10 @@ export const Terms = () => (
             <span className="tabular text-foreground">$15</span> an hour.
           </span>
         </motion.p>
+        {/* Plain text, never faded: crawlers that do not scroll still find the services page from here. */}
+        <div className="mt-2">
+          <CaseLink to="/ai-automation-services">AI automation services: what I automate</CaseLink>
+        </div>
       </div>
 
       {/* How a build goes: the ruler */}
