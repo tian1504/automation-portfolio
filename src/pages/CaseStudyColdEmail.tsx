@@ -43,7 +43,7 @@ const STEPS: { title: string; body: string }[] = [
   },
   {
     title: "Set up sending",
-    body: "Instantly, with 2 mailboxes on a new domain and warm-up on. The daily limit was stepped up slowly, from 10 to 20 to 30 emails a day, with a rule to step back. A preflight of 50+ checks runs before a campaign launches.",
+    body: "Instantly, with 4 mailboxes across 2 sending domains and warm-up on. The daily limit was stepped up slowly, to 30 emails a day each, with a rule to step back. A preflight of 50+ checks runs before a campaign launches.",
   },
   {
     title: "Watch it every day",
@@ -51,7 +51,7 @@ const STEPS: { title: string; body: string }[] = [
   },
   {
     title: "Keep the opt-outs",
-    body: "Every address that asked to stop is copied to a file that can only grow. It carries a count and a fingerprint, so a hand edit stops the next run. A second record ties each entry to the one before it. Instantly’s own list disappears when the account closes. This copy means the next list can never email someone who said stop.",
+    body: "Every address that asked to stop is copied to a file that can only grow. It carries a count and a fingerprint, so a hand edit stops the next run. A second record ties each entry to the one before it. The duty not to email someone who said stop does not end when the Instantly account does, so the copy has to live outside it.",
   },
   {
     title: "Wind down",

@@ -65,7 +65,7 @@ const ROWS = [
   {
     label: "Also",
     value:
-      "A preflight of 50+ checks before a campaign launches. Every opt-out copied to a record that outlives Instantly, for the Spam Act. Mailboxes stepped from 10 to 20 to 30 emails a day, with a rule to step back.",
+      "A preflight of 50+ checks before a campaign launches. Every opt-out copied to a record that outlives Instantly, for the Spam Act. Mailboxes stepped up slowly to 30 emails a day each, with a rule to step back.",
   },
 ];
 
