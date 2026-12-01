@@ -1,17 +1,19 @@
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
 import { CaseLink } from "@/components/desk/CaseLink";
+import { BrandIcon, type IconKey } from "@/components/desk/BrandIcon";
 import { PlainHeading } from "@/components/PlainHeading";
-import { BOOKING_URL } from "@/lib/desk";
+import { BOOKING_URL, useStill } from "@/lib/desk";
 
 /**
  * Case study: the cold-email project from start to finish, the safety checks
  * and the lead list behind them. Every fact here comes from
  * src/components/desk/OutreachChapter.tsx (GATES, ROWS, the unsubscribe
  * finding, LEAD_ROWS), public/llms.txt, or the project's own notes, re-checked
- * on 1 Dec 2026 (the STEPS below).
+ * on 1 Dec 2026 (the STAGES below).
  * Rule from the source: show what the system checks, never how the campaigns
  * did. The unsubscribe finding is the only result the client agreed to show.
  * All text is plain markup (no fade-in), so every word is in the pre-rendered
@@ -19,64 +21,187 @@ import { BOOKING_URL } from "@/lib/desk";
  */
 
 /**
- * The project in order. Two offers for one client, sent as 4 campaigns:
- * backflow testing offered to property managers (2 campaigns) and referrals
- * from pest controllers and strata managers (2). Steps 2 and 3 describe the
- * pest controller list only; how the strata list was built is not in the notes.
+ * The project in order, as a flow: one station per stage on a drawn line, with the tools used at that stage. Two offers for one
+ * client, sent as 4 campaigns: backflow testing offered to property managers (2 campaigns) and referrals from
+ * pest controllers and strata managers (2). Stages 1 to 3 describe the pest controller list only; how the
+ * strata list was built is not in the notes. Tools: only the six confirmed for this project. Instantly has no
+ * mark in the open icon set and no brand page, so it shows as its name alone.
  */
-const STEPS: { title: string; body: string }[] = [
+type Tool = { name: string; icon?: IconKey };
+type Stage = { title: string; body: string; out?: string; tools: Tool[]; pest?: boolean };
+
+const MAPS: Tool = { name: "Google Maps", icon: "googlemaps" };
+const APIFY: Tool = { name: "Apify", icon: "apify" };
+const BRAVE: Tool = { name: "Brave", icon: "brave" };
+const NODE: Tool = { name: "Node.js", icon: "nodedotjs" };
+const INSTANTLY: Tool = { name: "Instantly" };
+
+const STAGES: Stage[] = [
   {
-    title: "The brief",
-    body: "An owner-run Australian plumbing business, with two offers to send. Backflow testing, offered straight to property managers. And referrals: people who meet drain trouble before he does, such as pest controllers, earn a commission on jobs they send his way.",
+    title: "Find",
+    body: "A Google Maps search, run through Apify.",
+    out: "A list of businesses",
+    tools: [MAPS, APIFY],
+    pest: true,
   },
   {
-    title: "Find the businesses (the pest controller list)",
-    body: "I pulled businesses from Google Maps with an Apify scraper. Then I removed closed ones, ones outside the area, ones that are not pest control, and ones with no website of their own.",
+    title: "Clean",
+    body: "Closed, out-of-area and non-pest businesses come off, and so does any with no website of its own.",
+    out: "A shorter list",
+    tools: [],
+    pest: true,
   },
   {
-    title: "Read each website (the pest controller list)",
-    body: "A real browser read each site, obeying its robots rules. Scripted checks then ran on every row before anything was uploaded.",
+    title: "Read each site",
+    body: "A real Brave browser reads each site and obeys its robots rules. Scripted checks then run on every row before upload.",
+    out: "Contact details read off the page",
+    tools: [BRAVE, NODE],
+    pest: true,
   },
   {
-    title: "Write down the rules first",
-    body: "A Spam Act note that cites each rule by section. Emails go out on weekday mornings only, Sydney time, and stop as soon as someone replies. The referral campaigns send 3 emails per person, the backflow campaigns 2.",
+    title: "Check before sending",
+    body: "The rules written down in a Spam Act note, cited by section, and a preflight of 50+ checks before a campaign launches.",
+    tools: [],
   },
   {
-    title: "Set up sending",
-    body: "Instantly, with 4 mailboxes across 2 sending domains and warm-up on. The daily limit was stepped up slowly, to 30 emails a day each, with a rule to step back. A preflight of 50+ checks runs before a campaign launches.",
+    title: "Send",
+    body: "Weekday mornings only, and it stops on a reply. 3 emails per person in the referral campaigns, 2 in the backflow ones.",
+    tools: [INSTANTLY],
   },
   {
-    title: "Watch it every day",
-    body: "The five checks below run at every check-in, and if any one fails, the send stops. A person reads every reply.",
+    title: "Watch",
+    body: "A daily check stops the send if a rule breaks. A person reads every reply.",
+    tools: [NODE, INSTANTLY],
   },
   {
     title: "Keep the opt-outs",
-    body: "Every address that asked to stop is copied to a file that can only grow. It carries a count and a fingerprint, so a hand edit stops the next run. A second record ties each entry to the one before it. The duty not to email someone who said stop does not end when the Instantly account does, so the copy has to live outside it.",
+    body: "Every address that said stop is copied to a file outside Instantly. A hand edit to that file stops the next run.",
+    tools: [],
   },
   {
     title: "Wind down",
-    body: "Sending finished at the end of November 2026. Still to come: keep the unsubscribe link working for at least 30 days after the last email, copy the lists and the opt-out record out, then close the Instantly account.",
+    body: "Sending finished in November 2026. Still to come: keep the unsubscribe working for at least 30 days after the last email, copy the records out, then close Instantly.",
+    tools: [],
   },
 ];
 
-/** The steps on one drawn line, in the homepage's Gates style, but still: this page has no fade-in. */
-const Steps = () => (
-  <ol className="max-w-2xl" aria-label="The project, start to finish">
-    {STEPS.map((s, i) => (
-      <li key={s.title} className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 pb-7 last:pb-0">
-        {/* The line runs from this step's number down to the next one, and stops at the last. */}
-        {i < STEPS.length - 1 && <span aria-hidden className="absolute bottom-0 left-[11.5px] top-[26px] w-px bg-foreground/40" />}
-        <span className="tabular relative mt-[2px] grid h-6 w-6 place-items-center rounded-[5px] border border-foreground/55 bg-background font-mono text-[11px] text-foreground">
-          {i + 1}
-        </span>
-        <div>
-          <h3 className="text-[17px] font-medium leading-snug text-foreground md:text-lg">{s.title}</h3>
-          <p className="mt-1 max-w-[58ch] text-[15px] leading-relaxed text-muted-foreground">{s.body}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
+/**
+ * A tool's mark and name. The name is always written out, so the one tool without a mark (Instantly) still
+ * reads the same. Until its station lights, the mark sits in the page ink; then it crossfades to the brand's
+ * own colour.
+ */
+const ToolChip = ({ tool, lit }: { tool: Tool; lit: boolean }) => (
+  <li
+    className={`inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-[12px] font-medium transition-colors duration-300 ease-out-strong ${
+      lit ? "border-foreground/25 text-foreground" : "border-border text-foreground/70"
+    }`}
+  >
+    {tool.icon && (
+      <span className="relative h-3.5 w-3.5 shrink-0">
+        <BrandIcon icon={tool.icon} className="absolute inset-0 h-3.5 w-3.5 text-muted-foreground" />
+        <BrandIcon
+          icon={tool.icon}
+          tone="brand"
+          className={`absolute inset-0 h-3.5 w-3.5 transition-opacity duration-300 ease-out-strong ${lit ? "opacity-100" : "opacity-0"}`}
+        />
+      </span>
+    )}
+    {tool.name}
+  </li>
 );
+
+/**
+ * The line from one station to the next: a faint track, and the part the reader has drawn by scrolling.
+ * Vertical on phones and tablets, horizontal on wide screens (rows of four, so no line leaves the end of a row).
+ */
+function Segment({ i, drawn }: { i: number; drawn: MotionValue<number> }) {
+  const fill = useTransform(drawn, (d) => Math.min(1, Math.max(0, d * (STAGES.length - 1) - i)));
+  const wide = i % 4 !== 3;
+  return (
+    <>
+      <span aria-hidden className="absolute bottom-0 left-[11.5px] top-[28px] w-px bg-foreground/15 lg:hidden">
+        <motion.span className="absolute inset-0 origin-top bg-primary" style={{ scaleY: fill }} />
+      </span>
+      {wide && (
+        <span
+          aria-hidden
+          className="absolute left-[30px] top-[11.5px] hidden h-px w-[calc(100%+2rem-34px)] bg-foreground/15 lg:block"
+        >
+          <motion.span className="absolute inset-0 origin-left bg-primary" style={{ scaleX: fill }} />
+        </span>
+      )}
+    </>
+  );
+}
+
+/**
+ * The lead-generation flow as one drawn line (the homepage's cold-email rail, carried onto this page). As the
+ * reader scrolls, the line draws through the stations and each one lights when the line reaches it: its
+ * number fills with the accent and its tools take their own colours. It draws once and stays drawn.
+ * Only the line and the accents move: every word is always visible, so this page keeps its rule of no
+ * fade-in, and crawlers and reduced-motion readers get the whole flow lit from the start.
+ */
+const LeadFlow = () => {
+  const ref = useRef<HTMLOListElement>(null);
+  const still = useStill();
+  const n = STAGES.length;
+  const drawn = useMotionValue(still ? 1 : 0);
+  const [lit, setLit] = useState(still ? n : 0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 60%"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (p <= drawn.get()) return;
+    drawn.set(p);
+    setLit(Math.min(n, Math.floor(p * (n - 1) + 0.0001) + 1));
+  });
+  const shown = still ? n : lit;
+  return (
+    <ol
+      ref={ref}
+      className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14"
+      aria-label="The project, start to finish"
+    >
+      {STAGES.map((s, i) => {
+        const on = i < shown;
+        return (
+          <li
+            key={s.title}
+            className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 pb-10 last:pb-0 lg:flex lg:flex-col lg:gap-x-0 lg:pb-0"
+          >
+            {i < n - 1 && <Segment i={i} drawn={drawn} />}
+            <span
+              className={`tabular relative grid h-6 w-6 place-items-center rounded-[5px] border font-mono text-[11px] transition-colors duration-300 ease-out-strong ${
+                on ? "border-primary bg-primary text-primary-foreground" : "border-foreground/45 bg-background text-foreground"
+              }`}
+            >
+              {i + 1}
+            </span>
+            <div className="min-w-0 lg:mt-4">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-foreground">
+                  {s.title}
+                </h3>
+                {s.pest && <span className="label-mono text-muted-foreground">Pest list</span>}
+              </div>
+              <p className="mt-1.5 max-w-[46ch] text-[14px] leading-relaxed text-muted-foreground">{s.body}</p>
+              {s.out && (
+                <p className="mt-2.5 text-[13px] leading-snug text-foreground/85">
+                  <span className="label-mono mr-1.5 text-muted-foreground">Out</span> {s.out}
+                </p>
+              )}
+              {s.tools.length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tools used">
+                  {s.tools.map((t) => (
+                    <ToolChip key={t.name} tool={t} lit={on} />
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+};
 
 const CHECKS = [
   {
@@ -230,9 +355,13 @@ const CaseStudyColdEmail = () => (
           <PlainHeading
             id="steps-title"
             title="Start to finish"
-            description="Two offers for one plumbing business, sent as 4 campaigns. This is the whole project in order, from the brief to the wind-down."
+            description="One plumbing business, two offers: backflow testing for property managers, and a commission for referrals from people who meet drain trouble first, such as pest controllers. Steps 1 to 3 built the pest controller list. Steps 4 to 8 cover all 4 campaigns."
           />
-          <Steps />
+          <LeadFlow />
+          <p className="mt-10 inline-flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5 text-[13px] text-muted-foreground">
+            <BrandIcon icon="claudecode" tone="brand" className="h-4 w-4 shrink-0" />
+            Built with <span className="text-foreground">Claude Code</span>
+          </p>
         </div>
       </section>
 

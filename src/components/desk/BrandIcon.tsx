@@ -57,9 +57,11 @@ export function BrandIcon({
   const b = BRAND_PATHS[icon as keyof typeof BRAND_PATHS];
   if (!b) return null;
   const fill = tone === "brand" && luminance(b.hex) > 0.04 ? b.hex : "currentColor";
+  // Simple Icons marks sit on a 24 by 24 grid; a mark taken from a brand's own files keeps its own.
+  const viewBox = "viewBox" in b ? b.viewBox : "0 0 24 24";
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox={viewBox}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
