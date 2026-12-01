@@ -7,14 +7,76 @@ import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL } from "@/lib/desk";
 
 /**
- * Case study: the cold-email safety checks and the lead list behind them.
- * Every fact here comes from src/components/desk/OutreachChapter.tsx (GATES,
- * ROWS, the unsubscribe finding, LEAD_ROWS) or public/llms.txt.
+ * Case study: the cold-email project from start to finish, the safety checks
+ * and the lead list behind them. Every fact here comes from
+ * src/components/desk/OutreachChapter.tsx (GATES, ROWS, the unsubscribe
+ * finding, LEAD_ROWS), public/llms.txt, or the project's own notes, re-checked
+ * on 1 Dec 2026 (the STEPS below).
  * Rule from the source: show what the system checks, never how the campaigns
  * did. The unsubscribe finding is the only result the client agreed to show.
  * All text is plain markup (no fade-in), so every word is in the pre-rendered
  * HTML for readers and crawlers that never scroll.
  */
+
+/**
+ * The project in order. Two offers for one client, sent as 4 campaigns:
+ * backflow testing offered to property managers (2 campaigns) and referrals
+ * from pest controllers and strata managers (2). Steps 2 and 3 describe the
+ * pest controller list only; how the strata list was built is not in the notes.
+ */
+const STEPS: { title: string; body: string }[] = [
+  {
+    title: "The brief",
+    body: "An owner-run Australian plumbing business, with two offers to send. Backflow testing, offered straight to property managers. And referrals: people who meet drain trouble before he does, such as pest controllers, earn a commission on jobs they send his way.",
+  },
+  {
+    title: "Find the businesses (the pest controller list)",
+    body: "I pulled businesses from Google Maps with an Apify scraper. Then I removed closed ones, ones outside the area, ones that are not pest control, and ones with no website of their own.",
+  },
+  {
+    title: "Read each website (the pest controller list)",
+    body: "A real browser read each site, obeying its robots rules. Scripted checks then ran on every row before anything was uploaded.",
+  },
+  {
+    title: "Write down the rules first",
+    body: "A Spam Act note that cites each rule by section. Emails go out on weekday mornings only, Sydney time, and stop as soon as someone replies. The referral campaigns send 3 emails per person, the backflow campaigns 2.",
+  },
+  {
+    title: "Set up sending",
+    body: "Instantly, with 2 mailboxes on a new domain and warm-up on. The daily limit was stepped up slowly, from 10 to 20 to 30 emails a day, with a rule to step back. A preflight of 50+ checks runs before a campaign launches.",
+  },
+  {
+    title: "Watch it every day",
+    body: "The five checks below run at every check-in, and if any one fails, the send stops. A person reads every reply.",
+  },
+  {
+    title: "Keep the opt-outs",
+    body: "Every address that asked to stop is copied to a file that can only grow. It carries a count and a fingerprint, so a hand edit stops the next run. A second record ties each entry to the one before it. Instantly’s own list disappears when the account closes. This copy means the next list can never email someone who said stop.",
+  },
+  {
+    title: "Wind down",
+    body: "Sending finished at the end of November 2026. Still to come: keep the unsubscribe link working for at least 30 days after the last email, copy the lists and the opt-out record out, then close the Instantly account.",
+  },
+];
+
+/** The steps on one drawn line, in the homepage's Gates style, but still: this page has no fade-in. */
+const Steps = () => (
+  <ol className="max-w-2xl" aria-label="The project, start to finish">
+    {STEPS.map((s, i) => (
+      <li key={s.title} className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 pb-7 last:pb-0">
+        {/* The line runs from this step's number down to the next one, and stops at the last. */}
+        {i < STEPS.length - 1 && <span aria-hidden className="absolute bottom-0 left-[11.5px] top-[26px] w-px bg-foreground/40" />}
+        <span className="tabular relative mt-[2px] grid h-6 w-6 place-items-center rounded-[5px] border border-foreground/55 bg-background font-mono text-[11px] text-foreground">
+          {i + 1}
+        </span>
+        <div>
+          <h3 className="text-[17px] font-medium leading-snug text-foreground md:text-lg">{s.title}</h3>
+          <p className="mt-1 max-w-[58ch] text-[15px] leading-relaxed text-muted-foreground">{s.body}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+);
 
 const CHECKS = [
   {
@@ -70,7 +132,7 @@ const LEAD_ROWS: { label: string; value: ReactNode }[] = [
   },
   {
     label: "Status",
-    value: <span className="text-foreground">Delivered in September 2026, and in use.</span>,
+    value: <span className="text-foreground">Delivered in September 2026. Sending finished in November 2026.</span>,
   },
 ];
 
@@ -137,7 +199,7 @@ const CaseStudyColdEmail = () => (
           </h1>
           <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl">
             I built five checks for an Australian plumbing business’s cold email campaigns. They run at every
-            check-in. If any one fails, the send stops.
+            check-in. If any one fails, the send stops. Below is the whole project, from the brief to the wind-down.
           </p>
         </div>
       </section>
@@ -148,7 +210,7 @@ const CaseStudyColdEmail = () => (
           <PlainHeading
             id="why-title"
             title="Why cold email needs checks"
-            description="Cold email can hurt a business fast: emails that bounce, a mailbox in poor health, a reply nobody reads. So the client’s 4 campaigns (about 940 contacts) run behind five checks."
+            description="Cold email can hurt a business fast: emails that bounce, a mailbox in poor health, a reply nobody reads. So the client’s 4 campaigns (about 890 contacts) ran behind five checks."
           />
           <div className="max-w-2xl space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
             <p>
@@ -159,6 +221,18 @@ const CaseStudyColdEmail = () => (
               show one finding, and it’s further down.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* The project in order */}
+      <section className="section-padding pt-0" aria-labelledby="steps-title">
+        <div className="container-custom max-w-5xl mx-auto">
+          <PlainHeading
+            id="steps-title"
+            title="Start to finish"
+            description="Two offers for one plumbing business, sent as 4 campaigns. This is the whole project in order, from the brief to the wind-down."
+          />
+          <Steps />
         </div>
       </section>
 
@@ -210,11 +284,6 @@ const CaseStudyColdEmail = () => (
               It also prints what it cannot see: complaints inside replies, and replies that go to another inbox.
             </p>
           </div>
-          <h3 className="mt-10 font-bold text-foreground">Before and during a campaign</h3>
-          <p className="mt-2 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            A preflight of 50+ checks runs before a campaign launches. Mailboxes were stepped up from 10 to 20 to 30
-            emails a day, with a rule to step back.
-          </p>
         </div>
       </section>
 
@@ -249,17 +318,6 @@ const CaseStudyColdEmail = () => (
           <PlainRows rows={LEAD_ROWS} />
           <div className="mt-6">
             <AnchorLink href="/#b-lead-list">See the lead list on the homepage</AnchorLink>
-          </div>
-        </div>
-      </section>
-
-      {/* Law and opt-outs */}
-      <section className="section-padding pt-0" aria-labelledby="law-title">
-        <div className="container-custom max-w-5xl mx-auto">
-          <PlainHeading id="law-title" title="The Spam Act and opt-outs" />
-          <div className="max-w-2xl space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-            <p>Every opt-out is copied to a record that outlives Instantly, for the Spam Act.</p>
-            <p>The lead list comes with a Spam Act 2003 note that cites every rule by section and clause.</p>
           </div>
         </div>
       </section>

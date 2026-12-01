@@ -250,9 +250,9 @@ const PAGES = [
     url: "/case-study/cold-email-safety-checks",
     title: "Cold Email Safety Checks on the Instantly API | Case Study",
     description:
-      "Case study: five checks that stop a cold email send if any one fails, built on Node.js and the Instantly API for an Australian plumbing business.",
+      "Case study: a cold email project for an Australian plumbing business, start to finish, and the five checks that stop the send if any one fails.",
     published: "2026-11-03",
-    modified: "2026-11-03",
+    modified: "2026-12-01",
   },
   {
     url: "/case-study/seller-dashboard",

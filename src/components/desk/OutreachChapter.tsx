@@ -47,11 +47,11 @@ const LEAD_ROWS = [
   },
   { label: "Customers", value: "Checked against the client’s own job records, so his customers came off, except 2 firms he asked to keep in." },
   { label: "Built with", value: "Claude Code and Node.js, with a Spam Act 2003 note that cites every rule by section and clause." },
-  { label: "Status", value: <span className="text-foreground">Delivered in September 2026, and in use.</span> },
+  { label: "Status", value: <span className="text-foreground">Delivered in September 2026. Sending finished in November 2026.</span> },
 ];
 
 const ROWS = [
-  { label: "For", value: "An Australian plumbing business: 4 campaigns, about 940 contacts." },
+  { label: "For", value: "An Australian plumbing business: 4 campaigns, about 890 contacts." },
   { label: "Runs on", value: "Node.js and the Instantly API. The daily check only reads; it never sends anything itself." },
   {
     label: "Bounces",
@@ -121,7 +121,7 @@ export const OutreachChapter = () => (
       <BuildTitle id="cold-email-title">Cold-email safety checks</BuildTitle>
       <motion.p {...revealAt(1)} className="mt-4 max-w-[44ch] text-[17px] leading-snug text-muted-foreground md:text-lg">
         Cold email can hurt a business fast: emails that bounce, a mailbox in poor health, a reply nobody reads. So the
-        campaigns run behind five checks.
+        campaigns ran behind five checks.
       </motion.p>
 
       <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-14 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
@@ -131,7 +131,9 @@ export const OutreachChapter = () => (
         <div className="lg:col-span-5">
           <Rows rows={ROWS} first={1} />
           <div className="mt-6">
-            <CaseLink to="/case-study/cold-email-safety-checks" label="Read the case study: Cold-email safety checks" />
+            <CaseLink to="/case-study/cold-email-safety-checks" label="The project, start to finish: read the cold-email case study">
+              The project, start to finish
+            </CaseLink>
           </div>
         </div>
       </div>
