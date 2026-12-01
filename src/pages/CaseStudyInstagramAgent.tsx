@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
-import { CaseLink } from "@/components/desk/CaseLink";
+import { CaseLink, HomeAnchorLink } from "@/components/desk/CaseLink";
 import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL, STILL } from "@/lib/desk";
 // The same cropped test conversations the homepage shows (no account names,
@@ -301,20 +301,11 @@ const CaseStudyInstagramAgent = () => (
       <section className="section-padding pt-0">
         <div className="container-custom max-w-5xl mx-auto">
           <PlainHeading title="More of my agent work" />
-          <div className="flex flex-col items-start gap-2">
+          <div className="flex flex-col items-start gap-3">
             <CaseLink to="/ai-agents" label="AI agents I build: the service page">
               AI agents I build
             </CaseLink>
-            <a
-              href="/#voice"
-              className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
-            >
-              Voice and chat agents on the homepage
-              <ArrowRight
-                aria-hidden
-                className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-              />
-            </a>
+            <HomeAnchorLink href="/#voice">Voice and chat agents on the homepage</HomeAnchorLink>
           </div>
         </div>
       </section>

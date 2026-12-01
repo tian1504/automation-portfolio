@@ -66,3 +66,29 @@ export const CaseLink = ({
     </Link>
   );
 };
+
+/**
+ * A link back to a section of the homepage ("See it on the homepage"), in the same button with the same light.
+ * A plain <a>, so a page opened on its own reloads the homepage and the browser jumps to the section. Inside a
+ * panel over the homepage, CasePanel catches the click instead: the panel closes and the homepage glides to it.
+ */
+export const HomeAnchorLink = ({
+  href,
+  children,
+  label,
+  className = "",
+}: {
+  href: string;
+  children: string;
+  label?: string;
+  className?: string;
+}) => {
+  const still = useStill();
+  return (
+    <a href={href} aria-label={label} className={`${CASE_LINK_CLASS} ${className}`}>
+      {!still && <Beam />}
+      <span>{children}</span>
+      <CaseLinkArrow />
+    </a>
+  );
+};

@@ -1,8 +1,8 @@
 import { Fragment } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
-import { CaseLink } from "@/components/desk/CaseLink";
+import { CaseLink, HomeAnchorLink } from "@/components/desk/CaseLink";
 import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL } from "@/lib/desk";
 import { MORE_REVIEWS } from "@/components/desk/ClientWords.data";
@@ -16,19 +16,7 @@ import { MORE_REVIEWS } from "@/components/desk/ClientWords.data";
  * read every word.
  */
 
-const LINK =
-  "group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground";
 
-/** A plain text link to a homepage anchor: quieter than CaseLink's button, because it only leads back. */
-const HomeLink = ({ href, children }: { href: string; children: string }) => (
-  <a href={href} className={LINK}>
-    {children}
-    <ArrowRight
-      aria-hidden
-      className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-    />
-  </a>
-);
 
 type Service = {
   id: string;
@@ -186,8 +174,8 @@ const AiAutomationServices = () => (
               <figcaption className="mt-3 text-sm text-muted-foreground">
                 Upwork client · {WORKFLOW_REVIEW.project} · {WORKFLOW_REVIEW.period}
               </figcaption>
-              <div className="mt-2">
-                <HomeLink href="/#testimonials">Read every review</HomeLink>
+              <div className="mt-4">
+                <HomeAnchorLink href="/#testimonials">Read every review</HomeAnchorLink>
               </div>
             </figure>
           </div>
@@ -216,8 +204,8 @@ const AiAutomationServices = () => (
               </li>
             ))}
           </ul>
-          <div className="mt-2">
-            <HomeLink href="/#pricing">See what each plan covers</HomeLink>
+          <div className="mt-5">
+            <HomeAnchorLink href="/#pricing">See what each plan covers</HomeAnchorLink>
           </div>
         </div>
       </section>

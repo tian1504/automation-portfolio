@@ -1,6 +1,7 @@
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useLocation, useNavigate } from "react-router-dom";
+import { jumpTo } from "@/lib/desk";
 import { InPanelContext, takePanelOpener, type PanelState } from "./casePanelState";
 
 /**
@@ -39,17 +40,41 @@ export function CasePanel({ children }: { children: ReactNode }) {
 
   // Let the panel slide out, then step back through every page opened in it, to the homepage. Only once: a
   // second Close, or Back during the slide-out, must not step back further (off the site).
-  const close = () => {
+  // `after` runs once the homepage is back (used to glide to a section).
+  const close = (after?: () => void) => {
     if (closing.current) return;
     closing.current = true;
     setOpen(false);
     const key = location.key;
     timer.current = window.setTimeout(() => {
-      if (window.history.state?.key === key) navigate(-depth);
+      if (window.history.state?.key !== key) return;
+      navigate(-depth);
+      if (after) window.setTimeout(after, 80);
     }, 220);
+  };
+
+  // The homepage is already under the panel, so a link to it ("See it on the homepage", "See more builds")
+  // closes the panel and glides to the section instead of reloading the site.
+  const onLinkClick = (e: MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as HTMLElement).closest("a[href]") as HTMLAnchorElement | null;
+    if (!a || a.target === "_blank") return;
+    const url = new URL(a.href, window.location.href);
+    if (url.origin !== window.location.origin || url.pathname !== "/") return;
+    e.preventDefault();
+    const id = decodeURIComponent(url.hash.slice(1));
+    close(id ? () => jumpTo(id, `${id}-title`) : undefined);
   };
   // Back (or "Open as a page") removes the panel before the timer fires: cancel it.
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // Back during the slide-out, two or more pages deep, lands on an earlier page that is still in the panel:
+  // cancel the close and show that page, instead of leaving a closed panel behind the address bar.
+  useEffect(() => {
+    if (!closing.current) return;
+    window.clearTimeout(timer.current);
+    closing.current = false;
+    setOpen(true);
+  }, [location.key]);
   // A new page inside the panel starts at its top.
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 });
@@ -68,8 +93,12 @@ export function CasePanel({ children }: { children: ReactNode }) {
           className="fixed inset-x-0 bottom-0 z-[61] flex h-[94svh] flex-col overflow-hidden rounded-t-xl border-t border-border bg-background shadow-[var(--e3)] duration-300 ease-out-strong data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom motion-reduce:animate-none lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[min(1040px,94vw)] lg:rounded-none lg:border-l lg:border-t-0 lg:data-[state=closed]:slide-out-to-right lg:data-[state=open]:slide-in-from-right"
         >
           <DialogPrimitive.Title className="sr-only">{PANEL_TITLES[location.pathname] ?? "Page"}</DialogPrimitive.Title>
-          <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-            <InPanelContext.Provider value={{ close, path: location.pathname, scroller }}>
+          <div
+            ref={scroller}
+            onClick={onLinkClick}
+            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+          >
+            <InPanelContext.Provider value={{ close: () => close(), path: location.pathname, scroller }}>
               <Suspense fallback={<div className="h-full" />}>{children}</Suspense>
             </InPanelContext.Provider>
           </div>

@@ -1,9 +1,9 @@
 import { useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
-import { CaseLink } from "@/components/desk/CaseLink";
+import { CaseLink, HomeAnchorLink } from "@/components/desk/CaseLink";
 import { BrandIcon, type IconKey } from "@/components/desk/BrandIcon";
 import { useInPanel } from "@/components/desk/casePanelState";
 import { PlainHeading } from "@/components/PlainHeading";
@@ -293,19 +293,6 @@ const PlainRows = ({ rows }: { rows: { label: string; value: ReactNode }[] }) =>
   </dl>
 );
 
-/** A plain text link to a homepage anchor (a plain <a>, so the browser scrolls to it): quieter than CaseLink's button, because it only leads back. */
-const AnchorLink = ({ href, children }: { href: string; children: string }) => (
-  <a
-    href={href}
-    className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
-  >
-    {children}
-    <ArrowRight
-      aria-hidden
-      className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-    />
-  </a>
-);
 
 const CaseStudyColdEmail = () => (
   <div className="min-h-screen flex flex-col">
@@ -449,7 +436,7 @@ const CaseStudyColdEmail = () => (
           />
           <PlainRows rows={LEAD_ROWS} />
           <div className="mt-6">
-            <AnchorLink href="/#b-lead-list">See the lead list on the homepage</AnchorLink>
+            <HomeAnchorLink href="/#b-lead-list">See the lead list on the homepage</HomeAnchorLink>
           </div>
         </div>
       </section>

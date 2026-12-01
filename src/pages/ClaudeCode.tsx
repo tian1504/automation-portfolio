@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
-import { CaseLink } from "@/components/desk/CaseLink";
+import { CaseLink, HomeAnchorLink } from "@/components/desk/CaseLink";
 import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL, reveal } from "@/lib/desk";
 import tinDraft from "@/assets/desk/thisisnoted/tin-draft-dark.webp";
@@ -17,20 +17,6 @@ import appLaunchPoster from "@/assets/desk/app-launch-poster.webp";
  * the two images use the entrance.
  */
 
-/** Homepage anchors are plain text links (a router Link would not scroll to them), quieter than CaseLink's button because they only lead back. */
-const AnchorLink = ({ href, children, label }: { href: string; children: string; label?: string }) => (
-  <a
-    href={href}
-    aria-label={label}
-    className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
-  >
-    {children}
-    <ArrowRight
-      aria-hidden
-      className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-    />
-  </a>
-);
 
 type Row = { label: string; value: string };
 
@@ -186,9 +172,9 @@ const ClaudeCode = () => (
                 />
               }
               link={
-                <AnchorLink href="/#b-thisisnoted" label="See it on the homepage: ThisIsNoted">
+                <HomeAnchorLink href="/#b-thisisnoted" label="See it on the homepage: ThisIsNoted">
                   See it on the homepage
-                </AnchorLink>
+                </HomeAnchorLink>
               }
             >
               <p>
@@ -232,9 +218,9 @@ const ClaudeCode = () => (
                 { label: "Status", value: "Delivered, May 2026." },
               ]}
               link={
-                <AnchorLink href="/#b-site-ops" label="See it on the homepage: 14 websites on automatic deploys">
+                <HomeAnchorLink href="/#b-site-ops" label="See it on the homepage: 14 websites on automatic deploys">
                   See it on the homepage
-                </AnchorLink>
+                </HomeAnchorLink>
               }
             >
               <p>
@@ -256,9 +242,9 @@ const ClaudeCode = () => (
               title="Cart-filling browser extension"
               rows={[{ label: "Status", value: "Built and published on the Chrome Web Store." }]}
               link={
-                <AnchorLink href="/#b-browser-extension" label="See it on the homepage: Cart-filling browser extension">
+                <HomeAnchorLink href="/#b-browser-extension" label="See it on the homepage: Cart-filling browser extension">
                   See it on the homepage
-                </AnchorLink>
+                </HomeAnchorLink>
               }
             >
               <p>
@@ -286,9 +272,9 @@ const ClaudeCode = () => (
                 />
               }
               link={
-                <AnchorLink href="/#b-motion-graphics" label="Watch it on the homepage: A launch video, made from code">
+                <HomeAnchorLink href="/#b-motion-graphics" label="Watch it on the homepage: A launch video, made from code">
                   Watch it on the homepage
-                </AnchorLink>
+                </HomeAnchorLink>
               }
             >
               <p>
@@ -359,9 +345,9 @@ const ClaudeCode = () => (
             </p>
           </div>
           <div className="mt-4">
-            <AnchorLink href="/#pricing" label="See the price list on the homepage">
+            <HomeAnchorLink href="/#pricing" label="See the price list on the homepage">
               See the price list
-            </AnchorLink>
+            </HomeAnchorLink>
           </div>
 
           <h3 className="mt-14 text-xl font-semibold tracking-tight text-foreground md:text-2xl">How a build goes.</h3>

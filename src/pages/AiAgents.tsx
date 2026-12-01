@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
-import { CaseLink } from "@/components/desk/CaseLink";
+import { CaseLink, HomeAnchorLink } from "@/components/desk/CaseLink";
 import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL, STILL } from "@/lib/desk";
 // The same full-color crops the homepage shows (Workshop.data.ts), and the
@@ -30,19 +30,7 @@ const reveal = {
   transition: { duration: STILL ? 0 : 0.6 },
 } as const;
 
-const LINK =
-  "group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground";
 
-/** A plain text link to a homepage anchor: quieter than CaseLink's button, because it only leads back. */
-const HomeLink = ({ href, children }: { href: string; children: string }) => (
-  <a href={href} className={LINK}>
-    {children}
-    <ArrowRight
-      aria-hidden
-      className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-    />
-  </a>
-);
 
 type Img = { src: string; w: number; h: number };
 
@@ -234,7 +222,7 @@ const AiAgents = () => (
             ))}
           </div>
           <div className="mt-8">
-            <HomeLink href="/#agents">See all three on the homepage</HomeLink>
+            <HomeAnchorLink href="/#agents">See all three on the homepage</HomeAnchorLink>
           </div>
 
           <article aria-labelledby="instagram-agent-title" className="mt-16 max-w-2xl border-l-2 border-primary/60 pl-5 md:mt-24">
@@ -337,8 +325,8 @@ const AiAgents = () => (
               <span className="text-foreground">$15</span> an hour.
             </span>
           </p>
-          <div className="mt-2">
-            <HomeLink href="/#pricing">See every plan on the homepage</HomeLink>
+          <div className="mt-5">
+            <HomeAnchorLink href="/#pricing">See every plan on the homepage</HomeAnchorLink>
           </div>
         </div>
       </section>

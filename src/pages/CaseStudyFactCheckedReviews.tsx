@@ -1,7 +1,7 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
-import { CaseLink } from "@/components/desk/CaseLink";
+import { CaseLink, HomeAnchorLink } from "@/components/desk/CaseLink";
 import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL } from "@/lib/desk";
 
@@ -59,20 +59,6 @@ const SO_FAR = [
   { n: "175", label: "commits between 16 October and 1 November 2026" },
 ];
 
-/** A homepage anchor as a plain text link (so the hash jump works from any page), quieter than CaseLink's button because it only leads back. */
-const HomeLink = ({ href, children, label }: { href: string; children: string; label?: string }) => (
-  <a
-    href={href}
-    aria-label={label}
-    className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
-  >
-    {children}
-    <ArrowRight
-      aria-hidden
-      className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-    />
-  </a>
-);
 
 const CaseStudyFactCheckedReviews = () => (
   <div className="min-h-screen flex flex-col">
@@ -137,8 +123,8 @@ const CaseStudyFactCheckedReviews = () => (
               This entry comes from the ElevenLabs review. That review was hands-on, with every take measured, and what
               I measured is on the homepage.
             </p>
-            <div className="mt-2">
-              <HomeLink href="/#b-elevenlabs">See the ElevenLabs voice project on the homepage</HomeLink>
+            <div className="mt-4">
+              <HomeAnchorLink href="/#b-elevenlabs">See the ElevenLabs voice project on the homepage</HomeAnchorLink>
             </div>
           </div>
         </div>
@@ -184,11 +170,11 @@ const CaseStudyFactCheckedReviews = () => (
       {/* Onward */}
       <section className="section-padding pt-0">
         <div className="container-custom max-w-5xl mx-auto">
-          <div className="flex flex-wrap gap-x-8 gap-y-2">
+          <div className="flex flex-wrap gap-3">
             <CaseLink to="/claude-code">How I build with Claude Code</CaseLink>
-            <HomeLink href="/#b-review-system" label="See this build on the homepage: Fact-checked AI tool reviews">
+            <HomeAnchorLink href="/#b-review-system" label="See this build on the homepage: Fact-checked AI tool reviews">
               See this build on the homepage
-            </HomeLink>
+            </HomeAnchorLink>
           </div>
         </div>
       </section>
