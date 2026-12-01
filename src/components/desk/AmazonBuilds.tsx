@@ -14,6 +14,7 @@ import { EASE_OUT, reveal, revealAt, useMediaQuery, useStill } from "@/lib/desk"
 import { SourcingDiagram, SyncDiagramTall, SyncDiagramWide } from "./AmazonBuilds.diagrams";
 import { REVEAL, SellerDashboard } from "./SellerDashboard";
 import { buildElementId } from "./ledgerStore";
+import { CaseLink } from "./CaseLink";
 
 /**
  * Chapter three, e-commerce: the Amazon work, one kind of work among four.
@@ -220,17 +221,7 @@ const PlateView = ({
       )}
 
       <motion.div {...revealAt(7, 0.05)} className={plate.line ? "mt-3" : "mt-4"}>
-        <Link
-          to={plate.to}
-          aria-label={`Read the case study: ${plate.title}`}
-          className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
-        >
-          Read the case study
-          <ArrowRight
-            aria-hidden
-            className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-          />
-        </Link>
+        <CaseLink to={plate.to} label={`Read the case study: ${plate.title}`} />
       </motion.div>
     </article>
   );
@@ -309,17 +300,7 @@ const DashboardPlate = () => {
         <motion.div {...revealAt(2)} className="lg:col-span-5 lg:self-end">
           <p className="max-w-[46ch] text-[15px] leading-relaxed text-muted-foreground">{DASH_SOURCE}</p>
           <div className="mt-1.5">
-            <Link
-              to="/case-study/seller-dashboard"
-              aria-label="Read the case study: Seller dashboard"
-              className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground"
-            >
-              Read the case study
-              <ArrowRight
-                aria-hidden
-                className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-              />
-            </Link>
+            <CaseLink to="/case-study/seller-dashboard" label="Read the case study: Seller dashboard" />
           </div>
         </motion.div>
       </div>

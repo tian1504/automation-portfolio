@@ -1,11 +1,42 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useStill } from "@/lib/desk";
+import { setPanelOpener, usePanelLinkState } from "./casePanelState";
 
 /**
- * The quiet "Read the case study" link the homepage uses under a build, for
- * any page on this site. `label` names the destination for screen readers
- * when the visible text alone would be vague.
+ * The link from a build to its own page ("Read the case study", "How I build AI agents"). It used to be an
+ * underlined line of text, and visitors could miss it, so it is a button now: an outline, the label, and a
+ * solid square with the arrow, the same 5px square as the numbered steps on the page. On paper grounds the
+ * square and arrow re-ink with the page (--door-ink). `label` names the destination for screen readers when the
+ * visible text alone would be vague; it should start with the visible text.
  */
+const CASE_LINK_CLASS =
+  "group relative inline-flex min-h-11 [overflow:clip] [overflow-clip-margin:2px] items-center gap-3 rounded-md border border-foreground/25 bg-foreground/[0.03] py-1.5 pl-4 pr-1.5 text-left text-[15px] font-medium leading-snug text-foreground transition-[border-color,background-color,transform] duration-150 ease-out-strong active:scale-[0.98] [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground/60 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[0.07]";
+
+/** The light that circles the button (styles: .case-beam in index.css). It rests while off screen. */
+const Beam = () => {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-paused", !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <span ref={ref} aria-hidden className="case-beam" />;
+};
+
+/** The arrow block on the right of the button. */
+const CaseLinkArrow = () => (
+  <span
+    aria-hidden
+    className="grid h-8 w-8 shrink-0 place-items-center rounded-[5px] bg-foreground text-[hsl(var(--door-ink))]"
+  >
+    <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5" />
+  </span>
+);
+
 export const CaseLink = ({
   to,
   children = "Read the case study",
@@ -16,16 +47,22 @@ export const CaseLink = ({
   children?: string;
   label?: string;
   className?: string;
-}) => (
-  <Link
-    to={to}
-    aria-label={label}
-    className={`group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground ${className}`}
-  >
-    {children}
-    <ArrowRight
-      aria-hidden
-      className="h-4 w-4 transition-transform duration-150 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
-    />
-  </Link>
-);
+}) => {
+  // From the homepage (or inside a panel) the page opens in a panel over it; anywhere else, as a page.
+  const state = usePanelLinkState();
+  // No beam for crawlers or reduced motion (the CSS also drops it for a live reduced-motion setting).
+  const still = useStill();
+  return (
+    <Link
+      to={to}
+      state={state}
+      onClick={(e) => {
+        if (state?.depth === 1) setPanelOpener(e.currentTarget);
+      }}
+      aria-label={label} className={`${CASE_LINK_CLASS} ${className}`}>
+      {!still && <Beam />}
+      <span>{children}</span>
+      <CaseLinkArrow />
+    </Link>
+  );
+};

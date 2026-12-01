@@ -14,6 +14,10 @@
     /* Warm near-black background, slight warmth in foreground for editorial feel */
     --background: 30 8% 4%;
     --foreground: 40 25% 96%;
+    /* The ground behind the case-link arrow block: the page's own ground, so the arrow reads as cut out of it. */
+    --door-ink: var(--background);
+    /* The light that circles the case-link buttons: the accent on dark grounds. */
+    --beam: var(--primary);
 
     --card: 30 8% 6%;
     --card-foreground: 40 25% 96%;
@@ -241,6 +245,9 @@
     --e2: 0 2px 4px hsl(32 18% 30% / 0.12), 0 12px 32px -8px hsl(32 18% 30% / 0.22);
     --e3: 0 4px 8px hsl(32 18% 30% / 0.12), 0 32px 64px -16px hsl(32 18% 30% / 0.28);
     --diagram: var(--bone-ink);
+    --door-ink: var(--bone);
+    /* On paper the bright accent would vanish, so the beam uses the deep amber. */
+    --beam: var(--accent-deep);
     background: hsl(var(--bone));
     color: hsl(var(--bone-ink));
   }
@@ -296,6 +303,54 @@
     box-shadow:
       inset 0 1px 0 hsl(var(--bone-rule)),
       0 -18px 40px -26px hsl(32 18% 30% / 0.32);
+  }
+}
+
+/* The case-link beam: a short band of light that travels around the button's outline, so a visitor
+   notices the way into each case study. Only the 2px ring shows (the mask cuts out the middle). It pauses
+   while the button is off screen (CaseLink sets data-paused), and it is not drawn at all for reduced motion or
+   where the browser cannot move along a rounded rectangle. */
+@layer components {
+  .case-beam {
+    position: absolute;
+    inset: -1.5px;
+    display: none;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  @supports (offset-path: rect(0 auto auto 0 round 6px)) {
+    .case-beam {
+      display: block;
+    }
+  }
+  .case-beam::before {
+    content: "";
+    position: absolute;
+    width: 110px;
+    aspect-ratio: 1;
+    offset-path: rect(0 auto auto 0 round 6px);
+    background: linear-gradient(to left, hsl(var(--beam)), hsl(var(--beam) / 0.6) 35%, transparent);
+    animation: case-beam 4.8s linear infinite;
+  }
+  .case-beam[data-paused]::before {
+    animation-play-state: paused;
+  }
+  @keyframes case-beam {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case-beam {
+      display: none;
+    }
   }
 }
 

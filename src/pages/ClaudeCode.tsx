@@ -17,7 +17,7 @@ import appLaunchPoster from "@/assets/desk/app-launch-poster.webp";
  * the two images use the entrance.
  */
 
-/** Homepage anchors are plain links (a router Link would not scroll to them). Same look as CaseLink. */
+/** Homepage anchors are plain text links (a router Link would not scroll to them), quieter than CaseLink's button because they only lead back. */
 const AnchorLink = ({ href, children, label }: { href: string; children: string; label?: string }) => (
   <a
     href={href}
@@ -300,25 +300,25 @@ const ClaudeCode = () => (
             <article className="border-l-2 border-border pl-5">
               <div className="font-mono text-xs text-muted-foreground mb-1">06</div>
               <h3 className="font-bold text-lg md:text-xl text-foreground">Checks on other builds</h3>
-              <ul className="mt-3 max-w-2xl space-y-4">
+              <ul className="mt-3 max-w-2xl space-y-6">
                 <li>
                   <p className="text-muted-foreground leading-relaxed">
                     All 45 commits on a seller dashboard were written with Claude Code.
                   </p>
-                  <CaseLink to="/case-study/seller-dashboard" label="Read the case study: The Seller Dashboard" />
+                  <CaseLink className="mt-3" to="/case-study/seller-dashboard" label="Read the case study: The Seller Dashboard" />
                 </li>
                 <li>
                   <p className="text-muted-foreground leading-relaxed">
                     On a used-book sourcing engine, 600 checks (as of November 2026) run before any change ships.
                   </p>
-                  <CaseLink to="/case-study/book-sourcing-engine" label="Read the case study: The Book Sourcing Engine" />
+                  <CaseLink className="mt-3" to="/case-study/book-sourcing-engine" label="Read the case study: The Book Sourcing Engine" />
                 </li>
                 <li>
                   <p className="text-muted-foreground leading-relaxed">
                     An Instagram AI chat agent I built for an agency had 219 automated checks across 7 test suites.
                     That engagement ended in July 2026.
                   </p>
-                  <CaseLink to="/case-study/instagram-dm-agent" label="Read the case study: Instagram AI chat agent" />
+                  <CaseLink className="mt-3" to="/case-study/instagram-dm-agent" label="Read the case study: Instagram AI chat agent" />
                 </li>
               </ul>
             </article>

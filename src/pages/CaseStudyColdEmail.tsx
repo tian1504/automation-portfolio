@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CaseStudyBar } from "@/components/desk/PresenterNav";
 import { CaseLink } from "@/components/desk/CaseLink";
 import { BrandIcon, type IconKey } from "@/components/desk/BrandIcon";
+import { useInPanel } from "@/components/desk/casePanelState";
 import { PlainHeading } from "@/components/PlainHeading";
 import { BOOKING_URL, useStill } from "@/lib/desk";
 
@@ -147,7 +148,9 @@ const LeadFlow = () => {
   const n = STAGES.length;
   const drawn = useMotionValue(still ? 1 : 0);
   const [lit, setLit] = useState(still ? n : 0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 60%"] });
+  // In a panel over the homepage, only the panel scrolls: follow it, not the window.
+  const panel = useInPanel();
+  const { scrollYProgress } = useScroll({ container: panel?.scroller, target: ref, offset: ["start 85%", "end 60%"] });
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (p <= drawn.get()) return;
     drawn.set(p);
@@ -290,7 +293,7 @@ const PlainRows = ({ rows }: { rows: { label: string; value: ReactNode }[] }) =>
   </dl>
 );
 
-/** The CaseLink look for homepage anchors, which need a plain <a> so the browser scrolls to them. */
+/** A plain text link to a homepage anchor (a plain <a>, so the browser scrolls to it): quieter than CaseLink's button, because it only leads back. */
 const AnchorLink = ({ href, children }: { href: string; children: string }) => (
   <a
     href={href}

@@ -59,7 +59,7 @@ const SO_FAR = [
   { n: "175", label: "commits between 16 October and 1 November 2026" },
 ];
 
-/** A homepage anchor, styled like CaseLink (a plain link, so the hash jump works from any page). */
+/** A homepage anchor as a plain text link (so the hash jump works from any page), quieter than CaseLink's button because it only leads back. */
 const HomeLink = ({ href, children, label }: { href: string; children: string; label?: string }) => (
   <a
     href={href}

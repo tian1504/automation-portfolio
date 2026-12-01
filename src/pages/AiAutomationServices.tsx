@@ -19,7 +19,7 @@ import { MORE_REVIEWS } from "@/components/desk/ClientWords.data";
 const LINK =
   "group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground";
 
-/** A plain link to a homepage anchor, in the same quiet style as CaseLink. */
+/** A plain text link to a homepage anchor: quieter than CaseLink's button, because it only leads back. */
 const HomeLink = ({ href, children }: { href: string; children: string }) => (
   <a href={href} className={LINK}>
     {children}
@@ -120,7 +120,7 @@ const ServiceRow = ({ s, i }: { s: Service; i: number }) => (
         <span className="font-medium text-foreground">Built: </span>
         {s.built}
       </p>
-      <ul className="mt-2 flex flex-col items-start gap-x-6 sm:flex-row sm:flex-wrap">
+      <ul className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
         {s.links.map((l) => (
           <li key={l.to}>
             <CaseLink to={l.to}>{l.text}</CaseLink>

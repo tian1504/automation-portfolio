@@ -33,7 +33,7 @@ const reveal = {
 const LINK =
   "group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 transition-[text-decoration-color,opacity] duration-150 ease-out-strong active:opacity-70 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-foreground";
 
-/** A plain link to a homepage anchor, in the same quiet style as CaseLink. */
+/** A plain text link to a homepage anchor: quieter than CaseLink's button, because it only leads back. */
 const HomeLink = ({ href, children }: { href: string; children: string }) => (
   <a href={href} className={LINK}>
     {children}

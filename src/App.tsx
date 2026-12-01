@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { MotionConfig } from "motion/react";
 import { IS_CRAWLER } from "@/lib/desk";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { CasePanel } from "@/components/desk/CasePanel";
+import type { PanelState } from "@/components/desk/casePanelState";
 import Index from "./pages/Index";
 
 // Other pages load on demand, so the homepage ships only what it shows.
@@ -68,27 +70,52 @@ class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean 
   }
 }
 
+/** Every page but the homepage, by path: shown on its own, or in a panel over the homepage. */
+const OTHER_PAGES: [string, JSX.Element][] = [
+  ["/claude-code", <ClaudeCode />],
+  ["/ai-agents", <AiAgents />],
+  ["/ai-automation-services", <AiAutomationServices />],
+  ["/case-study/fact-checked-ai-reviews", <CaseStudyFactCheckedReviews />],
+  ["/case-study/instagram-dm-agent", <CaseStudyInstagramAgent />],
+  ["/case-study/cold-email-safety-checks", <CaseStudyColdEmail />],
+  ["/case-study/book-sourcing-engine", <CaseStudyBookSourcing />],
+  ["/case-study/amazon-sp-api", <CaseStudySpApi />],
+  ["/case-study/seller-dashboard", <CaseStudySellerDashboard />],
+];
+
 const Pages = () => {
+  const location = useLocation();
+  // Opened from the homepage: the homepage stays mounted underneath, and the page shows in a panel.
+  const background = (location.state as PanelState | null)?.background;
+  const base = background ?? location;
   // A new route gets a fresh boundary, so Back recovers from a failed page.
-  const { pathname } = useLocation();
   return (
-    <PageBoundary key={pathname}>
-      <Suspense fallback={<Blank />}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/claude-code" element={<ClaudeCode />} />
-          <Route path="/ai-agents" element={<AiAgents />} />
-          <Route path="/ai-automation-services" element={<AiAutomationServices />} />
-          <Route path="/case-study/fact-checked-ai-reviews" element={<CaseStudyFactCheckedReviews />} />
-          <Route path="/case-study/instagram-dm-agent" element={<CaseStudyInstagramAgent />} />
-          <Route path="/case-study/cold-email-safety-checks" element={<CaseStudyColdEmail />} />
-          <Route path="/case-study/book-sourcing-engine" element={<CaseStudyBookSourcing />} />
-          <Route path="/case-study/amazon-sp-api" element={<CaseStudySpApi />} />
-          <Route path="/case-study/seller-dashboard" element={<CaseStudySellerDashboard />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-    </PageBoundary>
+    <>
+      <PageBoundary key={base.pathname}>
+        <Suspense fallback={<Blank />}>
+          <Routes location={base}>
+            <Route path="/" element={<Index />} />
+            {OTHER_PAGES.map(([path, el]) => (
+              <Route key={path} path={path} element={el} />
+            ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </PageBoundary>
+      {background && (
+        // One panel for the whole visit (it stays open while the visitor follows links inside it); the page in
+        // it gets its own boundary, so a page that fails to load says so inside the open panel.
+        <CasePanel key={background.key}>
+          <PageBoundary key={location.pathname}>
+            <Routes>
+              {OTHER_PAGES.map(([path, el]) => (
+                <Route key={path} path={path} element={el} />
+              ))}
+            </Routes>
+          </PageBoundary>
+        </CasePanel>
+      )}
+    </>
   );
 };
 

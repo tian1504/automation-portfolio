@@ -26,4 +26,9 @@ window.addEventListener("vite:preloadError", () => {
   window.location.reload();
 });
 
+// A page opened in a panel over the homepage keeps that in history.state. After a reload there is no homepage
+// under it any more (the server sent the page itself), so drop the panel marker and show the page on its own.
+const hs = window.history.state as { usr?: { background?: unknown } } | null;
+if (hs?.usr?.background) window.history.replaceState({ ...hs, usr: null }, "");
+
 createRoot(document.getElementById("root")!).render(<App />);
